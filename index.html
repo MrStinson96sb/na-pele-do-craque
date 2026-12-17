@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Na Pele do Craque</title>
+<meta name="claude:search" content="Na Pele do Craque: jogo de futebol em 3D e primeira pessoa no navegador: disputas de pênaltis do time azul, em amistoso ou numa copa mata-mata de 16 times, e cobranças de falta com barreira e efeito. A pessoa mira e segura para bater, usa cavadinha e paradinha, e vira goleiro para ler o batedor e pular. Tem replay, comemorações, controle de volume e três dificuldades, num estádio ao pôr do sol. Também chamado de penalty shootout.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@500;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<div id="game">
+ <canvas id="cv"></canvas>
+ <div id="vin"></div>
+ <div id="score" hidden><div class="a"><span id="na">Azul</span><i id="da"></i><b id="sa">0</b></div><div class="b"><span id="nb">Vermelho</span><i id="db"></i><b id="sb">0</b></div></div>
+ <div id="tip" role="status"></div>
+ <div id="power" hidden><p><span>Fraco</span><span>Solte aqui</span><span>Isola</span></p><div id="bar"><span id="pin"></span></div></div>
+ <div id="moves" hidden><button id="mc" aria-pressed="false"><kbd>Q</kbd>Cavadinha</button><button id="mp" aria-pressed="false"><kbd>E</kbd>Paradinha</button></div>
+ <div id="ef" hidden><p>Efeito na bola</p><div><button id="e0" aria-label="Efeito para a esquerda"><kbd>Q</kbd>←</button><i><span id="ep"></span></i><button id="e1" aria-label="Efeito para a direita">→<kbd>E</kbd></button></div></div>
+ <div id="bm" hidden><div><span>Barreira</span><button id="b0" aria-label="Barreira para a esquerda"><kbd>Q</kbd>←</button><button id="b1" aria-label="Barreira para a direita">→<kbd>E</kbd></button></div><div><span>Você</span><button id="v0" aria-label="Goleiro para a esquerda"><kbd>A</kbd>←</button><button id="v1" aria-label="Goleiro para a direita">→<kbd>D</kbd></button></div><button id="bj" aria-pressed="true"><kbd>W</kbd><span id="bt">Barreira pula</span></button><button id="bp">Pronto</button></div>
+ <div id="who" hidden><b id="wn"></b><p><strong id="wa"></strong></p></div>
+ <button id="hold" hidden>Segure e solte</button>
+ <div id="dive" hidden><svg viewBox="-4.1 -2.9 8.2 3.3" aria-hidden="true"><path d="M-3.66 0V-2.44H3.66V0" fill="none" stroke="#fff" stroke-width=".12"/><path d="M-4 0H4" stroke="#fff8" stroke-width=".04"/><circle id="eu" r=".2" cy="-.3" visibility="hidden"/><g id="glv"><circle r=".34" fill="#1f63e0" stroke="#fff" stroke-width=".08"/></g></svg><span id="dt">Pule para o canto, ou fique parado</span></div>
+ <div id="mja" hidden aria-hidden="true"></div>
+ <div id="mj" hidden><i></i><div id="mjf" hidden><span id="mjb"></span></div><div><button id="mjs"><kbd>Espaço</kbd>Proteger</button><button id="mjp">Passe</button><button id="mjt">Chute</button><button id="mjw">Correr</button></div></div>
+ <div id="msg" aria-live="polite"></div>
+ <div id="mjz" hidden><h2>Pausado</h2><div class="row"><button class="big" id="mjc">Continuar</button><button class="alt" id="mjq">Sair</button></div></div>
+ <div id="menu">
+  <header class="so"><b>Na Pele do Craque</b><nav><a href="#desafio">Desafio do dia</a><a href="#copa">Copa</a><a href="#how">Como jogar</a></nav></header>
+  <section id="capa">
+   <h1 id="nome" class="so">Na Pele do Craque</h1>
+   <h2 id="mt">Escolha o seu jogo</h2>
+   <ol id="mjr" hidden></ol>
+   <p id="diat" hidden></p>
+   <div class="row" id="acao" hidden><button class="big" id="go"></button><button class="alt" id="alt"></button></div>
+   <div id="modos" class="so" role="radiogroup" aria-label="Modo de jogo"><label><input type="radio" name="f" id="f0" value="pen" checked>Pênaltis</label><label><input type="radio" name="f" id="f1" value="fal">Faltas</label><label><input type="radio" name="f" id="f3" value="meia">Ataque</label><label><input type="radio" name="f" id="f2" value="mix">Jogo completo</label></div>
+   <p id="md" class="so">Cinco cobranças para cada lado. Você bate, depois veste as luvas e defende.</p>
+   <fieldset id="dif"><legend>Dificuldade</legend><label><input type="radio" name="d" id="d0" value="0">Fácil</label><label><input type="radio" name="d" id="d1" value="1" checked>Normal</label><label><input type="radio" name="d" id="d2" value="2">Difícil</label></fieldset>
+   <div class="row so"><button class="big" id="j1" disabled>Carregando…</button><button class="alt" id="j2" disabled>Jogar a copa</button></div>
+  </section>
+  <section id="desafio" class="so"><div>
+   <h2>Desafio do dia</h2><p id="h6">Dois pênaltis, uma falta e duas jogadas de ataque, iguais para todo mundo. É uma tentativa por dia, e sair no meio de uma cobrança conta como perdida.</p></div>
+   <div><i id="diab" role="img"></i><button id="dia" disabled>Jogar o desafio</button></div>
+  </section>
+  <section id="copa" class="so"><img src="img/completo.jpg" width="1100" height="740" loading="lazy" alt="Jogadores do Azul comemorando na frente do gol"><div>
+   <h2>Dezesseis times, uma taça</h2><p>A copa é em mata-mata: quatro vitórias seguidas e o Azul é campeão. Ela pode ser só de pênaltis, só de faltas ou de jogo completo, e fica salva neste aparelho para você continuar depois.</p><ul id="times"></ul></div>
+  </section>
+  <section id="how" class="so"><h2>Como jogar</h2><dl>
+   <div><dt>Na hora de bater</dt><dd id="h1">Mire com o mouse, segure o clique para dar força e solte na faixa verde. A mira fica verde nos pontos mais difíceis para o goleiro (menos no Difícil).</dd></div>
+   <div><dt>Na hora de defender</dt><dd id="h2">Quando o corpo do batedor girar para um lado, leve a luva até lá e clique, sem esperar a bola sair. Cada batedor corre e bate do seu jeito: aprenda a reconhecer.</dd></div>
+   <div><dt id="h3t">Cavadinha (Q) e paradinha (E)</dt><dd id="h3">Use durante a corrida. Se o goleiro se inclinar, ele já escolheu: a cavadinha no meio entra. Se ficar firme, ele está esperando. A paradinha pode fazer ele pular antes.</dd></div>
+   <div><dt>Nas faltas</dt><dd id="h4">Use Q e E para dar efeito e passe por cima, por fora ou por baixo da barreira. Força demais deixa a bola reta, e ela bate na barreira. Na defesa, arrume a barreira, escolha seu lugar com A e D e clique.</dd></div>
+   <div><dt>No ataque, com a bola</dt><dd id="h5">Você controla sempre quem está com a bola: a cada passe certo, passa a ser quem recebeu. Olhe com o mouse e conduza com W A S D. Espaço protege a bola, uma vez com cada jogador.</dd></div>
+   <div><dt>No ataque, passe e chute</dt><dd id="h7">Clique para passar rasteiro; segure e solte para passar por cima. Mire no espaço à frente de quem corre. Com o botão direito você chuta: mire no gol e segure para dar força, sem exagerar.</dd></div>
+  </dl></section>
+  <footer class="so"><fieldset id="gf"><legend>Gráficos</legend><label><input type="radio" name="g" id="g0" value="0" checked>Completos</label><label><input type="radio" name="g" id="g1" value="1">Leves</label></fieldset><p>Se o jogo engasgar no seu aparelho, escolha Leves.</p></footer>
+ </div>
+ <div id="cup" hidden><section><h1 id="ct"></h1><p id="cs"></p><div class="row"><button class="big" id="cg"></button><button class="alt" id="cn">Nova copa</button><button class="alt" id="cq">Sair</button></div><div id="br"></div></section></div>
+ <div id="vol"><div><button id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path id="wv" d="M15 9c1.6 1.700 1.600 4.300 0 6M17.500 6.500c3 3 3 8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="st">Som ligado</span></button><button id="vb" aria-expanded="false" aria-controls="vp" aria-label="Volume">40%</button></div><div id="vp" hidden><input type="range" id="vr" min="0" max="100" value="40" aria-label="Volume do som" aria-orientation="vertical"></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="corpo.js"></script>
+<script src="js/inicio.js"></script></body></html>
