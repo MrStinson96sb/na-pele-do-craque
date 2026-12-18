@@ -90,6 +90,8 @@ button:disabled{opacity:.6;cursor:default}
 #mjb.x{background:var(--red)}
 #mjz{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#0c2b1ccc}
 #mjz h2{margin:0;font:800 64px/1 "Barlow Condensed",Impact,sans-serif}
+#onl{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;background:#0c2b1ccc}#onl[hidden]{display:none}
+#onl h2{margin:0;font:800 clamp(38px,8vw,60px)/1 "Barlow Condensed",Impact,sans-serif}#onl p{margin:0;max-width:30em;font-weight:700}
 #mja{position:absolute;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #0007;pointer-events:none}
 #mja::before{content:"";position:absolute;left:50%;top:-15px;margin-left:-8px;border:8px solid transparent;border-bottom-color:#fff;border-top-width:0}
 #mja::after{content:"";position:absolute;inset:10px;border-radius:50%;background:#15201a}

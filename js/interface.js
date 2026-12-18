@@ -1,7 +1,7 @@
 // INTERFACE: placar, mensagens, menu, tela da copa, botões, mouse, teclado e toque.
 // ---------- telas
 const dots=(id,a,o)=>{const base=Math.max(a.length,o.length)>5||(a.length===5&&o.length===5)?Math.floor((Math.max(a.length,o.length,6)-1)/5)*5:0;$(id).innerHTML=[0,1,2,3,4].slice(0,G.lim||5).map(i=>{const v=a[base+i];return`<span class="${v===1?'g':v===0?'m':''}"></span>`}).join('')};
-const hud=()=>{if(DIA.on)return DIA.placar();$('na').textContent='Azul'+(G.fs?` (${G.fs[0]})`:'');$('nb').textContent=G.tm.n+(G.fs?` (${G.fs[1]})`:'');$('sa').textContent=sum(G.h[0]);$('sb').textContent=sum(G.h[1]);dots('da',G.h[0],G.h[1]);dots('db',G.h[1],G.h[0])};
+const hud=()=>{if(DIA.on)return DIA.placar();$('na').textContent=(ON.on?'Você':'Azul')+(G.fs?` (${G.fs[0]})`:'');$('nb').textContent=(ON.on?'Amigo':G.tm.n)+(G.fs?` (${G.fs[1]})`:'');$('sa').textContent=sum(G.h[0]);$('sb').textContent=sum(G.h[1]);dots('da',G.h[0],G.h[1]);dots('db',G.h[1],G.h[0])};
 const tip=t=>{$('tip').textContent=t;$('tip').className=t.startsWith('Replay')?'rp':''};
 const show=(h,p)=>{const m=$('msg');m.textContent='';m.className='';if(h){const a=document.createElement('h2');a.textContent=h;const b=document.createElement('p');b.textContent=p||'';m.append(a,b);void m.offsetWidth;m.className='in'}};
 const glove=()=>$('glv').setAttribute('transform',`translate(${-G.dv.x} ${-G.dv.y})`);
@@ -15,10 +15,10 @@ function bracket(){$('menu').hidden=true;$('cup').hidden=false;G.ph='menu';cv.cl
 // página inicial: escolhe o modo, e a cena ao fundo (VITRINE) acompanha
 const MODOS={pen:'Cinco cobranças para cada lado. Você bate, depois veste as luvas e defende.',fal:'Faça a bola passar pela barreira com efeito. Na defesa, quem arruma a barreira é você.',meia:'Conduza, passe e finalize contra uma defesa inteira. São cinco jogadas para fazer o máximo de gols.',mix:'Três faltas para cada time. Se empatar, a decisão vai para os pênaltis.'};
 const radios=[...document.querySelectorAll('[name=f]')];let salva=null,certeza=false;
-function escolhe(m){modo=m;certeza=false;radios.find(r=>r.value===m).checked=true;$('md').textContent=MODOS[m];$('j1').textContent='Jogar';$('j2').hidden=m==='meia';const s=salva&&salva.f===m;$('j2').textContent=s?`Continuar a copa (${RN[salva.r].toLowerCase()})`:'Jogar a copa';VITRINE.mostra(m)}
+function escolhe(m){modo=m;certeza=false;radios.find(r=>r.value===m).checked=true;$('md').textContent=MODOS[m];$('j1').textContent='Jogar';$('j2').hidden=$('j3').hidden=m==='meia';const s=salva&&salva.f===m;$('j2').textContent=s?`Continuar a copa (${RN[salva.r].toLowerCase()})`:'Jogar a copa';VITRINE.mostra(m)}
 // o nome do jogo passa para a barra do alto quando a capa sai da tela
 $('menu').addEventListener('scroll',()=>$('menu').classList.toggle('rolou',$('menu').scrollTop>160),{passive:true});
-function home(){G.ph='menu';G.inCup=false;$('cup').hidden=$('score').hidden=$('acao').hidden=true;$('menu').hidden=$('dif').hidden=false;$('menu').className='';$('menu').scrollTop=0;cv.className='';$('mt').textContent='Escolha o seu jogo';MEIA.menu();DIA.menu();salva=keep('copa');escolhe(modo)}
+function home(){G.ph='menu';G.inCup=false;$('cup').hidden=$('score').hidden=$('acao').hidden=true;$('menu').hidden=$('dif').hidden=false;$('menu').className='';$('menu').scrollTop=0;cv.className='';$('mt').textContent='Escolha o seu jogo';MEIA.menu();DIA.menu();salva=keep('copa');escolhe(modo);ON.menu()}
 for(const r of radios)r.onchange=()=>{para();escolhe(r.value)};
 $('j1').onclick=()=>{wake();$('j1').blur();modo==='meia'?MEIA.comeca():unico()};
 // começar outra copa apaga a salva, então pede um segundo toque

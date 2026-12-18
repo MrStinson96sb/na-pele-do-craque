@@ -192,5 +192,5 @@ const papel=new T.InstancedMesh(new T.PlaneGeometry(.09,.14),new T.MeshBasicMate
 const chuva=()=>{const o=new T.Object3D();pp.forEach((q,i)=>{const y=7-((clock*q[4]+q[1])%7);o.position.set(q[0]+Math.sin(clock*1.5+q[3])*.3,y,q[2]);o.rotation.set(clock*3*q[4]+q[3],q[3],clock*2);o.updateMatrix();papel.setMatrixAt(i,o.matrix)});papel.instanceMatrix.needsUpdate=true};
 // ---------- em que momento do movimento o batedor está
 function anim(){if(G.me){if(G.ph==='aim')return{u:0,tt:-9};if(G.ph==='run')return{u:G.rt/1.2,tt:G.rt-1.2,pz:G.fr>0?sm(Math.min(.45-G.fr,G.fr)/.1):0};return{u:1,tt:G.t-G.contact}}
- if(G.ph==='ready'||G.ph==='muro')return{u:0,tt:-9};const t=G.t,w=G.run*.72,pz=G.stut&&t>w&&t<w+G.stut?sm(Math.min(t-w,w+G.stut-t)/.1):0,e=G.stut&&t>w?w+Math.max(0,t-w-G.stut):t;return{u:cl(e/G.run,0,1),tt:t-G.contact,pz}}
+ if(G.ph==='ready'||G.ph==='muro')return{u:0,tt:-9};const t=G.t,w=G.run*.72,pz=G.fr>0?sm(Math.min(.45-G.fr,G.fr)/.1):G.stut&&t>w&&t<w+G.stut?sm(Math.min(t-w,w+G.stut-t)/.1):0,e=G.stut&&t>w?w+Math.max(0,t-w-G.stut):t;return{u:cl(e/G.run,0,1),tt:t-G.contact,pz}}
 const opts=()=>G.me?{sd:B.live&&!G.chip?Math.sign(B.tx||0):0,tell:.22,scoop:G.chip}:{sd:G.side*(G.lie?-1:1),tell:G.tell,scoop:G.scoop,nerv:G.nerv};

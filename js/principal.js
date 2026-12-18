@@ -42,9 +42,9 @@ for(const q of document.querySelectorAll('[name=g]')){q.onchange=()=>{graf(q.val
 // na página inicial, quando a rolagem tampa o estádio, ele não precisa ser desenhado
 const coberto=()=>G.ph==='menu'&&!$('menu').hidden&&$('menu').scrollTop>$('capa').offsetHeight;
 const loop=t=>{if(!run)return;const rd=t-lt;if(rd<900&&!document.hidden){fa+=(rd-fa)*(rd>60?.2:.06);ft+=rd;if((++fc>45||ft>1800&&fc>5)&&fa>21){ft=0;if(pr>.62){pr=Math.max(.6,pr*.78);R.setPixelRatio(pr);size();fc=0}else if(!leve&&fa>26){graf(true);pr=.6;R.setPixelRatio(pr);size();$('g1').checked=true}}}const dt=Math.min(.3,(t-lt)/1000||0);lt=t;for(let e=dt;e>1e-4;e-=1/60)step(Math.min(e,1/60));if(!coberto()){frame(dt);R.render(S,C)}requestAnimationFrame(loop)};
-$('j1').disabled=$('j2').disabled=false;$('times').innerHTML=TM.map(q=>`<li><i style="background:${q.c}"></i>${q.n}</li>`).join('');
+$('j1').disabled=$('j2').disabled=$('j3').disabled=false;$('times').innerHTML=TM.map(q=>`<li><i style="background:${q.c}"></i>${q.n}</li>`).join('');
 window.penalti={human,S,R,kicker,party,place,G,B,kR,kB,TM,rival,bracket,end,get K(){return K},set K(v){K=v},SH,AZ,ST,C,W,SP,DF,falta,pronto,anda,pula,cruza,get rec(){return rec},scoop,feint,step,frame,press,release,jump,begin,stop(){run=false},render(){frame(0);R.render(S,C)}};
 rival(1);{const m=(keep('copa')||{}).f||keep('fmt');modo=MODOS[m]?m:'pen'}home();
 const boots=d=>{if(d&&d.h){K=d.K||null;G.inCup=!!d.c;G.fkm=!!d.fk;G.sp=d.sp;G.rv=d.rv;G.rd=d.rd;G.lim=d.lim;G.fs=d.fs;G.mix=d.mix;G.diff=d.diff;const r=$('d'+d.diff);if(r)r.checked=true;begin(d.h,d.o,d.oa)}requestAnimationFrame(loop)};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>G.ph==='menu'||G.ph==='over'||DIA.on?{}:{h:G.h,diff:G.diff,o:G.ord,oa:G.oa,c:G.inCup,K,fk:G.fkm,sp:G.sp,rv:G.rv,rd:G.rd,lim:G.lim,fs:G.fs,mix:G.mix});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>G.ph==='menu'||G.ph==='over'||DIA.on||ON.on?{}:{h:G.h,diff:G.diff,o:G.ord,oa:G.oa,c:G.inCup,K,fk:G.fkm,sp:G.sp,rv:G.rv,rd:G.rd,lim:G.lim,fs:G.fs,mix:G.mix});
 hot?.ready?hot.ready(boots):boots(hot?.data);

@@ -33,11 +33,11 @@ const cruza=(x,y,v,o)=>{let a=0,b=1;for(let i=0;i<18;i++){const m=(a+b)/2,q=voo(
 // ---------- bola
 const B={p:new T.Vector3(0,.11,11),v:new T.Vector3(),live:false,done:false};
 function physics(dt){const p=B.p,v=B.v,n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;for(let i=0;i<n;i++){const z0=p.z,x0=p.x,fv=!B.done;v.y-=(fv&&B.g||9.8)*h;if(fv)v.x+=(B.ax||0)*h;p.addScaledVector(v,h);
- if(W.on&&fv&&!B.wp&&(p.x-SP.x)*W.U[0]+(p.z-SP.z)*W.U[1]>=DW){B.wp=true;const l=(p.x-W.c[0])*W.R[0]+(p.z-W.c[1])*W.R[1],j=salto(G.t-G.contact);if(Math.abs(l)<W.n*.25+.11&&p.y<1.88+j&&p.y>j-.1){sfx('hit');const d=v.x*W.U[0]+v.z*W.U[1];v.x-=W.U[0]*d*1.4;v.z-=W.U[1]*d*1.4;v.multiplyScalar(.55);v.y=rnd(1,4);v.x+=rnd(-3,3);finish(false,'wall')}}
+ if(W.on&&fv&&!B.wp&&!B.cego&&(p.x-SP.x)*W.U[0]+(p.z-SP.z)*W.U[1]>=DW){B.wp=true;const l=(p.x-W.c[0])*W.R[0]+(p.z-W.c[1])*W.R[1],j=salto(G.t-G.contact);if(Math.abs(l)<W.n*.25+.11&&p.y<1.88+j&&p.y>j-.1){sfx('hit');const d=v.x*W.U[0]+v.z*W.U[1];v.x-=W.U[0]*d*1.4;v.z-=W.U[1]*d*1.4;v.multiplyScalar(.55);v.y=rnd(1,4);v.x+=rnd(-3,3);finish(false,'wall')}else if(ON.on)ON.passou()}
  if(p.y<.11){p.y=.11;v.y=Math.abs(v.y)*.5;if(!(fv&&B.low)){v.x*=.985;v.z*=.985}if(v.y<.3)v.y=0}
  const K=G.me?kR:kB;
- if(!B.done&&z0>.35&&p.z<=.35){const inG=Math.abs(p.x)<3.75&&p.y<2.55;if(inG&&K.dist(p.x,p.y)<(G.me?G.D.kr:.43)){sfx('hit');const s=Math.sign(p.x-K.x)||1;v.set(s*rnd(1,4),rnd(1,3.5),rnd(3,7));finish(false,'save')}}
- if(!B.done&&z0>0&&p.z<=0){const ax=Math.abs(p.x),dp=p.y<2.5?Math.abs(ax-3.66):9,db=ax<3.72?Math.abs(p.y-2.44):9,d=Math.min(dp,db),ins=ax<3.66&&p.y<2.44;
+ if(!B.done&&!B.cego&&z0>.35&&p.z<=.35){const inG=Math.abs(p.x)<3.75&&p.y<2.55;if(inG&&K.dist(p.x,p.y)<(G.me?G.D.kr:.43)){sfx('hit');const s=Math.sign(p.x-K.x)||1;v.set(s*rnd(1,4),rnd(1,3.5),rnd(3,7));finish(false,'save')}}
+ if(!B.done&&!B.cego&&z0>0&&p.z<=0){const ax=Math.abs(p.x),dp=p.y<2.5?Math.abs(ax-3.66):9,db=ax<3.72?Math.abs(p.y-2.44):9,d=Math.min(dp,db),ins=ax<3.66&&p.y<2.44;
   if(d<.165){sfx('post');if(ins&&d>.07){if(dp<db)v.x=-Math.sign(p.x)*rnd(2,5);else v.y=-rnd(2,5);B.in=true;finish(true)}else{p.z=.05;v.z=rnd(4,9);if(dp<db)v.x=Math.sign(p.x)*rnd(-4,2);else v.y=rnd(-2,4);finish(false,'post')}}
   else if(ins){B.in=true;finish(true)}else{B.in=false;finish(false,'out')}}
  if(B.done&&B.in&&G.h[G.me?0:1].at(-1)===1){const bz=-1.85+cl(p.y/2.4,0,1)*.85;if(p.z<bz){if(!bulge)sfx('net');if(!bulge)bulge={x:p.x,y:p.y,t:0,a:Math.min(.55,-v.z*.022)};p.z=bz;v.z=Math.abs(v.z)*.07;v.x*=.25;v.y*=.3}if(Math.abs(p.x)>3.5){p.x=Math.sign(p.x)*3.5;v.x*=-.2}if(p.y>2.3&&p.z<-.1){p.y=2.3;v.y=-.5}}

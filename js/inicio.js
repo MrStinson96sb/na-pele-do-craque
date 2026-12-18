@@ -9,7 +9,7 @@ const rnd=(a=0,b=1)=>a+Math.random()*(b-a),lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>M
 const gau=()=>(rnd()+rnd()+rnd()+rnd()-2)*1.73;
 const sm=t=>{t=cl(t,0,1);return t*t*(3-2*t)};
 // A ordem importa: cada arquivo usa coisas criadas nos anteriores.
-const ARQUIVOS=['estadio','animacao','som','fisica','regras','interface','meia','desafio','vitrine','principal'];
+const ARQUIVOS=['estadio','animacao','som','fisica','regras','interface','meia','desafio','online','vitrine','principal'];
 const CP=window.CORPO;let MK;
 if(R){
 
